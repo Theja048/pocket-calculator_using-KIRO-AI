@@ -1,0 +1,252 @@
+/* ============================================================
+   Simple Calculator — Themed Pocket Calculator
+   Default = dark mode; [data-theme="light"] = light mode
+   ============================================================ */
+
+/* ── CSS custom properties (dark theme defaults) ── */
+:root {
+  --page-bg:           #1a1a2e;
+
+  --shell-bg-start:    #2e2e3e;
+  --shell-bg-end:      #1c1c28;
+  --shell-shadow:      0 8px 32px rgba(0, 0, 0, 0.6),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                       0 0 0 1px rgba(255, 255, 255, 0.04);
+
+  --brand-color:       #555570;
+
+  --display-bg:        #1e2d1e;
+  --display-shadow:    inset 0 3px 8px rgba(0, 0, 0, 0.5),
+                       inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+  --display-expr:      #5a8a5a;
+  --display-num:       #7cfc7c;
+  --display-glow:      rgba(124, 252, 124, 0.4);
+  --display-err:       #ff6b6b;
+  --display-err-glow:  rgba(255, 107, 107, 0.4);
+
+  --btn-number-start:  #4a4a5a;
+  --btn-number-end:    #38383e;
+  --btn-number-text:   #f0f0f0;
+
+  --btn-fn-start:      #636373;
+  --btn-fn-end:        #505060;
+  --btn-fn-text:       #f0f0f0;
+
+  --btn-op-start:      #f5a623;
+  --btn-op-end:        #d4891a;
+  --btn-op-text:       #fff;
+  --btn-op-active-bg:  linear-gradient(180deg, #fff 0%, #f0d090 100%);
+  --btn-op-active-text:#d4891a;
+
+  --btn-shadow:        0 4px 0 rgba(0, 0, 0, 0.4);
+  --btn-shadow-press:  0 1px 0 rgba(0, 0, 0, 0.4);
+  --focus-ring:        #7cfc7c;
+}
+
+/* ── Light theme overrides ── */
+[data-theme="light"] {
+  --page-bg:           #e8e8f0;
+
+  --shell-bg-start:    #d0d0de;
+  --shell-bg-end:      #b8b8cc;
+  --shell-shadow:      0 8px 32px rgba(0, 0, 0, 0.2),
+                       inset 0 1px 0 rgba(255, 255, 255, 0.7),
+                       0 0 0 1px rgba(0, 0, 0, 0.08);
+
+  --brand-color:       #8888a0;
+
+  --display-bg:        #c8e6c8;
+  --display-shadow:    inset 0 3px 8px rgba(0, 0, 0, 0.15),
+                       inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  --display-expr:      #3a6a3a;
+  --display-num:       #1a5c1a;
+  --display-glow:      rgba(26, 92, 26, 0.2);
+  --display-err:       #c0392b;
+  --display-err-glow:  rgba(192, 57, 43, 0.2);
+
+  --btn-number-start:  #c8c8d8;
+  --btn-number-end:    #b0b0c4;
+  --btn-number-text:   #1a1a2e;
+
+  --btn-fn-start:      #a8a8bc;
+  --btn-fn-end:        #9494a8;
+  --btn-fn-text:       #1a1a2e;
+
+  --btn-op-start:      #f5a623;
+  --btn-op-end:        #d4891a;
+  --btn-op-text:       #fff;
+  --btn-op-active-bg:  linear-gradient(180deg, #fff 0%, #f0d090 100%);
+  --btn-op-active-text:#d4891a;
+
+  --btn-shadow:        0 4px 0 rgba(0, 0, 0, 0.2);
+  --btn-shadow-press:  0 1px 0 rgba(0, 0, 0, 0.2);
+  --focus-ring:        #1a5c1a;
+}
+
+/* ── Base reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--page-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+/* ── Theme toggle button ── */
+/* Styled entirely with Bootstrap: btn btn-outline-secondary rounded-pill */
+
+/* ── Calculator shell ── */
+.calc-shell {
+  background: linear-gradient(160deg, var(--shell-bg-start) 0%, var(--shell-bg-end) 100%);
+  border-radius: 20px;
+  padding: 20px 18px 24px;
+  width: 300px;
+  box-shadow: var(--shell-shadow);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ── Brand label ── */
+.calc-brand {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--brand-color);
+  text-align: right;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+/* ── Display area ── */
+.calc-display-wrap {
+  background: var(--display-bg);
+  border-radius: 8px;
+  padding: 10px 14px 12px;
+  margin-bottom: 18px;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  box-shadow: var(--display-shadow);
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+/* Expression / history line */
+.calc-display-expression {
+  font-size: 0.75rem;
+  color: var(--display-expr);
+  min-height: 1rem;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  margin-bottom: 4px;
+  font-family: 'Courier New', monospace;
+  opacity: 0.8;
+  transition: color 0.3s ease;
+}
+
+/* Main number display */
+.calc-display {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--display-num);
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 0.04em;
+  text-align: right;
+  width: 100%;
+  word-break: break-all;
+  text-shadow: 0 0 8px var(--display-glow);
+  line-height: 1.1;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.calc-display.error {
+  color: var(--display-err);
+  font-size: 1rem;
+  text-shadow: 0 0 8px var(--display-err-glow);
+}
+
+/* ── Shared button base ── */
+.calc-btn {
+  height: 58px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.1s, transform 0.08s, box-shadow 0.08s, background 0.3s;
+  outline: none;
+  user-select: none;
+  position: relative;
+  box-shadow: var(--btn-shadow);
+}
+
+.calc-btn:active {
+  transform: translateY(3px);
+  box-shadow: var(--btn-shadow-press);
+  filter: brightness(1.15);
+}
+
+.calc-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Number buttons ── */
+.btn-number {
+  background: linear-gradient(180deg, var(--btn-number-start) 0%, var(--btn-number-end) 100%);
+  color: var(--btn-number-text);
+}
+
+.btn-number:hover {
+  filter: brightness(1.12);
+}
+
+/* ── Function buttons: C, x², % ── */
+.btn-function {
+  background: linear-gradient(180deg, var(--btn-fn-start) 0%, var(--btn-fn-end) 100%);
+  color: var(--btn-fn-text);
+}
+
+.btn-function:hover {
+  filter: brightness(1.12);
+}
+
+/* ── Operator buttons ── */
+.btn-operator {
+  background: linear-gradient(180deg, var(--btn-op-start) 0%, var(--btn-op-end) 100%);
+  color: var(--btn-op-text);
+  font-size: 1.25rem;
+}
+
+.btn-operator:hover {
+  filter: brightness(1.1);
+}
+
+.btn-operator.active-op {
+  background: var(--btn-op-active-bg);
+  color: var(--btn-op-active-text);
+}
+
+/* ── Equals button ── */
+.btn-equals {
+  background: linear-gradient(180deg, var(--btn-op-start) 0%, var(--btn-op-end) 100%);
+  color: var(--btn-op-text);
+  font-size: 1.25rem;
+}
+
+.btn-equals:hover {
+  filter: brightness(1.1);
+}
+
+/* ── Legacy result area (kept for Node.js export path) ── */
+#result {
+  display: none;
+}

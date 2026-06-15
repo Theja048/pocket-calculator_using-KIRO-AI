@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "enabled": true,
+  "name": "Auto-Repair",
+  "description": "Detects missing calculator logic or accidental deletions on save and safely restores them.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/calculator.js",
+      "**/app.js",
+      "**/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the saved app.js file or calculator.js file. Check if any core calculator math functions (like addition, subtraction, clear, or equals logic) have been accidentally deleted, truncated, or broken. If code is missing, safely regenerate the missing functions using plain JavaScript and Bootstrap conventions. Ensure every repaired function has exactly one simple, beginner-friendly comment explaining what it does.\""
+  },
+  "workspaceFolderName": "Simple_Calculator",
+  "shortName": "auto-repair"
+}
